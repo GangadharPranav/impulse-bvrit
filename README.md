@@ -20,6 +20,10 @@ npm run dev
 
 Run `npm run build` to create the static website in `dist/`. Run `npm run preview` to serve that build locally.
 
+## GitHub Pages
+
+The Pages workflow builds and publishes `dist/` on pushes to `main`. The build uses the path reported by GitHub Pages so navigation and assets resolve correctly on project URLs.
+
 ## Edit the artwork and motion
 
 - The four JPEGs in `assets/` are AI-generated editorial illustrations. They depict the student roundtable, business-case boardroom, debate floor, and mock press conference.

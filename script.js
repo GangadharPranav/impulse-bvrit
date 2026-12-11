@@ -474,15 +474,15 @@ document.fonts.ready.then(() => {
   ScrollTrigger.refresh()
   const slug = location.hash.slice(1)
   const homeLinks = {
-    praxis: '/events/',
-    'ceo-challenge': '/events/ceo-challenge/',
-    'verbal-nexus': '/events/verbal-nexus/',
-    cmwc: '/events/cmwc/',
-    team: '/team/',
-    connect: '/contact/',
+    praxis: 'events/',
+    'ceo-challenge': 'events/ceo-challenge/',
+    'verbal-nexus': 'events/verbal-nexus/',
+    cmwc: 'events/cmwc/',
+    team: 'team/',
+    connect: 'contact/',
   }
   if (document.body.dataset.page === 'home' && Object.hasOwn(homeLinks, slug)) {
-    location.replace(homeLinks[slug])
+    location.replace(import.meta.env.BASE_URL + homeLinks[slug])
     return
   }
   const anchor = document.getElementById(slug)

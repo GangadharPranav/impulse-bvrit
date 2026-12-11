@@ -68,8 +68,13 @@ function eventMedia(media) {
   </section>`
 }
 
+let siteBase = '/'
+
 const sitePartials = {
   name: 'impulse-site-partials',
+  configResolved(config) {
+    siteBase = config.base
+  },
   transformIndexHtml: {
     order: 'pre',
     handler(html) {
@@ -86,8 +91,10 @@ const sitePartials = {
         .replaceAll('{{event-results}}', () => media?.results
           ? `<div class="info-actions"><a class="button event-results-link" href="${escapeHtml(media.results)}" target="_blank" rel="noopener noreferrer">View published results</a></div>`
           : '')
+        .replace(/(<a\b[^>]*?\shref=")\/(?!\/)([^"]*)"/g, (_, prefix, path) =>
+          prefix + siteBase + path + '"')
     },
   },
 }
 
-export default defineConfig({ base: './', plugins: [sitePartials], build: { rolldownOptions: { input } } })
+export default defineConfig({ plugins: [sitePartials], build: { rolldownOptions: { input } } })
